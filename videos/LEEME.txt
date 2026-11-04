@@ -1,0 +1,7 @@
+Pon aqui tus dos videos con estos nombres exactos:
+
+  video1.mp4
+  video2.mp4
+
+Formato recomendado: MP4 (H.264). Si pesan mucho, comprimelos con HandBrake.
+Si usas GitHub, cada archivo debe pesar menos de 100 MB.
