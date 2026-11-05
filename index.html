@@ -149,9 +149,34 @@
   <div class="wrap">
     <h2>Nuestros eventos</h2>
     <div class="videos">
-      <figure><video controls playsinline preload="metadata" poster="images/poster1.jpg" src="videos/video1.mp4">Tu navegador no puede reproducir este video.</video></figure>
-      <figure><video controls playsinline preload="metadata" poster="images/poster2.jpg" src="videos/video2.mp4">Tu navegador no puede reproducir este video.</video></figure>
+      <figure>
+        <video controls playsinline preload="metadata" poster="images/poster1.jpg">
+          <source src="videos/video1.mp4" type="video/mp4">
+          Tu navegador no puede reproducir este video. <a href="videos/video1.mp4" download>Descárgalo aquí</a>.
+        </video>
+      </figure>
+      <figure>
+        <video controls playsinline preload="metadata" poster="images/poster2.jpg">
+          <source src="videos/video2.mp4" type="video/mp4">
+          Tu navegador no puede reproducir este video. <a href="videos/video2.mp4" download>Descárgalo aquí</a>.
+        </video>
+      </figure>
     </div>
+    <script>
+    // Si un video no carga o su formato no es compatible, muestra un aviso con enlace de descarga.
+    document.querySelectorAll('#galeria video').forEach(function (v) {
+      var src = v.querySelector('source');
+      function aviso() {
+        if (v.parentNode.querySelector('.video-error')) return;
+        var p = document.createElement('p');
+        p.className = 'video-error';
+        p.innerHTML = 'No se pudo reproducir este video. <a href="' + src.getAttribute('src') + '" download>Descárgalo aquí</a>.';
+        v.parentNode.appendChild(p);
+      }
+      v.addEventListener('error', aviso);
+      if (src) src.addEventListener('error', aviso);
+    });
+    </script>
   </div>
 </section>
 
