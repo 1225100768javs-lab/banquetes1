@@ -16,6 +16,6 @@
       f.evento.value + ' el ' + fecha + ' con ' + f.invitados.value + ' invitados.' +
       (f.notas.value.trim() ? ' ' + f.notas.value.trim() : '');
     aviso.textContent = 'Abriendo WhatsApp…';
-    window.location.href = 'https://wa.me/524182395107?text=' + encodeURIComponent(msg);
+    window.location.href = 'https://wa.me/524181102042?text=' + encodeURIComponent(msg);
   });
 })();
